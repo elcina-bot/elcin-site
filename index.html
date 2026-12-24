@@ -1333,9 +1333,26 @@
                         <div class="win-statusbar"><div class="win-status-panel">Draw something &amp; send it to arpacayelcin@gmail.com</div><div class="win-status-panel" style="flex:0 0 110px;">Elçin Arpaçay OS</div></div>
                     `;
                 } else if (item.isStickerBook) {
-                    const stickers = Array.from({ length: 11 }, (_, i) => ({
-                        src: `https://raw.githubusercontent.com/elcina-bot/elcin-site/main/square-${i + 1}.gif`,
-                        fallback: 'https://win98icons.alexmeub.com/icons/png/themes-4.png'
+                    const fallbackIcons = [
+                        'https://win98icons.alexmeub.com/icons/png/themes-4.png',
+                        'https://win98icons.alexmeub.com/icons/png/world-2.png',
+                        'https://win98icons.alexmeub.com/icons/png/cd_audio_cd_a-4.png',
+                        'https://win98icons.alexmeub.com/icons/png/outlook_express-0.png',
+                        'https://win98icons.alexmeub.com/icons/png/paint_file-4.png',
+                        'https://win98icons.alexmeub.com/icons/png/key_win-4.png',
+                        'https://win98icons.alexmeub.com/icons/png/camera-2.png',
+                        'https://win98icons.alexmeub.com/icons/png/joystick-0.png',
+                        'https://win98icons.alexmeub.com/icons/png/globe_map-2.png',
+                        'https://win98icons.alexmeub.com/icons/png/msie1-2.png'
+                    ];
+                    const stickerIndices = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+                    for (let i = stickerIndices.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [stickerIndices[i], stickerIndices[j]] = [stickerIndices[j], stickerIndices[i]];
+                    }
+                    const stickers = stickerIndices.map((num, i) => ({
+                        src: `https://raw.githubusercontent.com/elcina-bot/elcin-site/main/square-${num}.gif`,
+                        fallback: fallbackIcons[i % fallbackIcons.length]
                     }));
                     const stickersHtml = stickers.map(s => `
                         <div class="sticker-free">
