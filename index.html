@@ -358,34 +358,49 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 12px;
             cursor: pointer;
+            font-size: 12px;
         }
         .start-item:hover {
             background-color: #000080;
             color: #ffffff;
         }
         .start-item img {
-            width: 18px;
-            height: 18px;
+            width: 20px;
+            height: 20px;
             image-rendering: pixelated;
         }
 
-        /* Video Container */
-        .video-box {
-            background-color: #000000;
-            border: 2px inset #808080;
-            margin-top: 12px;
-            aspect-ratio: 4 / 3;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #00ff00;
-            font-family: monospace;
-            font-size: 12px;
+        /* Sticker Book Styling — Single-Column Stacked Scrollable Equal-Size GIFs */
+        #win-stickerbook {
+            width: 680px;
         }
-        .video-box video {
+        #win-stickerbook .win-content-body {
+            background-color: #000000;
+            padding: 0;
+            margin: 0;
+            overflow-y: auto;
+        }
+        .sticker-stream {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            padding: 0;
+            margin: 0;
+            line-height: 0;
+        }
+        .sticker-free {
+            display: block;
+            border: none;
+            background: transparent;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+        }
+        .sticker-free img {
+            display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -584,41 +599,6 @@
             cursor: crosshair;
             touch-action: none;
             display: block;
-        }
-
-        /* Sticker Book Styling — Classic Windows 98 Freeform GIF Flow */
-        #win-stickerbook {
-            width: 680px;
-        }
-        #win-stickerbook .win-content-body {
-            background-color: #ffffff;
-            padding: 18px;
-            overflow-y: auto;
-        }
-        .sticker-stream {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 16px 22px;
-        }
-        .sticker-free {
-            display: inline-block;
-            border: none;
-            background: transparent;
-            padding: 0;
-            transition: transform 0.15s ease;
-        }
-        .sticker-free:hover {
-            transform: scale(1.12) rotate(0deg) !important;
-            z-index: 2;
-        }
-        .sticker-free img {
-            display: block;
-            max-height: 110px;
-            max-width: 140px;
-            object-fit: contain;
-            image-rendering: pixelated;
         }
 
         /* Photo Album Styling */
@@ -974,6 +954,9 @@
                     <p>Fortune Teller Fun! is an interactive net art work that reimagines the fortune-telling interfaces of the early internet through the logic of contemporary AI, data, and algorithmic systems.</p>
                     <p>At the center of the simulation is Elcin, an interface-entity who functions as the face and oracle of the game. Neither entirely human nor entirely machine, she operates as a digital persona shaped by the visual and cultural history of feminine mysticism, the performative nature of digital embodiment, and the ways women have historically occupied, performed, and claimed space within the web.</p>
                     <p>As algorithms increasingly interpret our behavior, generate possibilities, and claim to anticipate our futures, the distinction between divination and computation becomes deliberately unstable.</p>
+                    <div style="text-align:center; margin:14px 0;">
+                        <img src="https://raw.githubusercontent.com/elcina-bot/elcin-site/main/spirits.gif" alt="Spirits" style="max-width:100%; height:auto; border:2px inset #808080;">
+                    </div>
                     <div style="margin-top:14px; border:2px inset #808080; background:#000000; color:#00ff00; font-family:monospace; padding:12px;">
                         <div style="font-weight:bold; margin-bottom:6px;">[ ORACLE.EXE — ASK ELCIN ]</div>
                         <div style="font-size:11px; color:#b3ffb3; margin-bottom:8px;">Type a question for the algorithmic oracle:</div>
@@ -1350,23 +1333,13 @@
                         <div class="win-statusbar"><div class="win-status-panel">Draw something &amp; send it to arpacayelcin@gmail.com</div><div class="win-status-panel" style="flex:0 0 110px;">Elçin Arpaçay OS</div></div>
                     `;
                 } else if (item.isStickerBook) {
-                    const stickers = [
-                        { src: 'images/sticker-1.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/themes-4.png', size: 64, rot: -6 },
-                        { src: 'images/sticker-2.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/world-2.png', size: 48, rot: 5 },
-                        { src: 'images/sticker-3.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/cd_audio_cd_a-4.png', size: 78, rot: -3 },
-                        { src: 'images/sticker-4.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/outlook_express-0.png', size: 54, rot: 8 },
-                        { src: 'images/sticker-5.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/paint_file-4.png', size: 70, rot: -5 },
-                        { src: 'images/sticker-6.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/key_win-4.png', size: 44, rot: 7 },
-                        { src: 'images/sticker-7.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/camera-2.png', size: 68, rot: -4 },
-                        { src: 'images/sticker-8.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/joystick-0.png', size: 56, rot: 6 },
-                        { src: 'images/sticker-9.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/globe_map-2.png', size: 80, rot: -2 },
-                        { src: 'images/sticker-10.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/msie1-2.png', size: 50, rot: 4 },
-                        { src: 'images/sticker-11.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/notepad-2.png', size: 62, rot: -7 },
-                        { src: 'images/sticker-12.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/loudspeaker_rays-0.png', size: 72, rot: 3 }
-                    ];
+                    const stickers = Array.from({ length: 11 }, (_, i) => ({
+                        src: `https://raw.githubusercontent.com/elcina-bot/elcin-site/main/square-${i + 1}.gif`,
+                        fallback: 'https://win98icons.alexmeub.com/icons/png/themes-4.png'
+                    }));
                     const stickersHtml = stickers.map(s => `
-                        <div class="sticker-free" style="transform: rotate(${s.rot}deg);">
-                            <img src="${s.src}" onerror="this.onerror=null; this.src='${s.fallback}';" style="width:${s.size}px; height:${s.size}px;" alt="">
+                        <div class="sticker-free">
+                            <img src="${s.src}" onerror="this.onerror=null; this.src='${s.fallback}';" alt="">
                         </div>
                     `).join('');
                     win.innerHTML = `
