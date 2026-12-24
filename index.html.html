@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elçin Arpaçay | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Authentic Windows 98 Desktop & UI Styling */
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #008080;
+            color: #000000;
+            font-family: "MS Sans Serif", "Tahoma", "Segoe UI", Arial, sans-serif;
+            font-size: 13px;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            user-select: none;
+        }
+
+        /* Crisp pixelated icons */
+        .win-icon-img {
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            pointer-events: none;
+        }
+
+        /* Desktop Icon Grid */
+        .desktop {
+            position: relative;
+            width: 100%;
+            height: calc(100vh - 34px);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            gap: 12px 16px;
+            overflow-y: auto;
+            overflow-x: auto;
+        }
+
+        .desktop-icon {
+            width: 112px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 6px 4px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            color: #ffffff;
+            text-shadow: 1px 1px 0px #000000;
+            font-size: 11px;
+            line-height: 1.3;
+            transition: background-color 0.05s;
+        }
+        .desktop-icon:hover {
+            background-color: rgba(0, 0, 128, 0.35);
+            border: 1px dotted #ffffff;
+        }
+        .desktop-icon.selected {
+            background-color: #000080;
+            border: 1px dotted #ffff00;
+        }
+        .desktop-icon span {
+            margin-top: 4px;
+            word-break: break-word;
+            white-space: normal;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Classic Windows 98 Window Chrome */
+        .win-window {
+            position: fixed;
+            background-color: #c0c0c0;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #000000;
+            border-bottom: 2px solid #000000;
+            box-shadow: inset -1px -1px 0px #808080, inset 1px 1px 0px #dfdfdf, 4px 4px 0px rgba(0,0,0,0.35);
+            display: none;
+            flex-direction: column;
+            min-width: 280px;
+            max-width: 94vw;
+            max-height: 84vh;
+            width: 620px;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+        }
+        .win-window.open {
+            display: flex;
+        }
+
+        .win-titlebar {
+            background: linear-gradient(90deg, #000080, #1084d0);
+            color: #ffffff;
+            padding: 3px 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: move;
+            flex-shrink: 0;
+        }
+        .win-titlebar-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+        .win-titlebar-left img {
+            width: 16px;
+            height: 16px;
+            image-rendering: pixelated;
+        }
+        .win-controls {
+            display: flex;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+        .win-btn {
+            background-color: #c0c0c0;
+            color: #000000;
+            border-top: 1px solid #ffffff;
+            border-left: 1px solid #ffffff;
+            border-right: 1px solid #000000;
+            border-bottom: 1px solid #000000;
+            box-shadow: inset -1px -1px 0px #808080;
+            width: 18px;
+            height: 16px;
+            font-size: 10px;
+            font-weight: bold;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+        }
+        .win-btn:active {
+            border-top: 1px solid #000000;
+            border-left: 1px solid #000000;
+            border-right: 1px solid #ffffff;
+            border-bottom: 1px solid #ffffff;
+        }
+
+        .win-menubar {
+            display: flex;
+            gap: 12px;
+            padding: 3px 8px;
+            font-size: 11px;
+            background-color: #c0c0c0;
+            border-bottom: 1px solid #808080;
+            flex-shrink: 0;
+        }
+        .win-menubar span {
+            cursor: pointer;
+        }
+        .win-menubar span:hover {
+            background-color: #000080;
+            color: #ffffff;
+            padding: 0 3px;
+            margin: 0 -3px;
+        }
+
+        .win-content-body {
+            background-color: #ffffff;
+            border-top: 2px solid #808080;
+            border-left: 2px solid #808080;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+            margin: 4px;
+            padding: 16px;
+            overflow-y: auto;
+            font-size: 13px;
+            line-height: 1.55;
+            user-select: text;
+            flex: 1;
+        }
+        .win-content-body h2 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #000080;
+            border-bottom: 1px solid #c0c0c0;
+            padding-bottom: 4px;
+        }
+        .win-meta {
+            background-color: #efefef;
+            border: 1px solid #c0c0c0;
+            padding: 8px 10px;
+            font-size: 12px;
+            margin-bottom: 12px;
+            line-height: 1.45;
+        }
+        .win-content-body p {
+            margin-bottom: 10px;
+        }
+
+        .win-statusbar {
+            display: flex;
+            gap: 2px;
+            padding: 2px 4px 4px;
+            font-size: 11px;
+            background-color: #c0c0c0;
+            flex-shrink: 0;
+        }
+        .win-status-panel {
+            border-top: 1px solid #808080;
+            border-left: 1px solid #808080;
+            border-right: 1px solid #ffffff;
+            border-bottom: 1px solid #ffffff;
+            padding: 1px 6px;
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Taskbar */
+        .taskbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 34px;
+            background-color: #c0c0c0;
+            border-top: 2px solid #ffffff;
+            display: flex;
+            align-items: center;
+            padding: 2px 4px;
+            gap: 4px;
+            z-index: 9999;
+        }
+        .start-btn {
+            background-color: #c0c0c0;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #000000;
+            border-bottom: 2px solid #000000;
+            padding: 2px 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            height: 26px;
+            flex-shrink: 0;
+        }
+        .start-btn:active {
+            border-top: 2px solid #000000;
+            border-left: 2px solid #000000;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+        }
+        .taskbar-tasks {
+            display: flex;
+            gap: 3px;
+            flex: 1;
+            overflow-x: auto;
+            align-items: center;
+        }
+        .taskbar-item {
+            background-color: #c0c0c0;
+            border-top: 1px solid #ffffff;
+            border-left: 1px solid #ffffff;
+            border-right: 1px solid #000000;
+            border-bottom: 1px solid #000000;
+            padding: 2px 8px;
+            font-size: 11px;
+            height: 24px;
+            max-width: 170px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .taskbar-item.active {
+            background-color: #dfdfdf;
+            border-top: 1px solid #000000;
+            border-left: 1px solid #000000;
+            border-right: 1px solid #ffffff;
+            border-bottom: 1px solid #ffffff;
+            font-weight: bold;
+        }
+        .tray {
+            border-top: 1px solid #808080;
+            border-left: 1px solid #808080;
+            border-right: 1px solid #ffffff;
+            border-bottom: 1px solid #ffffff;
+            padding: 2px 8px;
+            font-size: 11px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        /* Start Menu */
+        .start-menu {
+            position: fixed;
+            bottom: 34px;
+            left: 2px;
+            width: 220px;
+            background-color: #c0c0c0;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #000000;
+            border-bottom: 2px solid #000000;
+            display: none;
+            z-index: 10000;
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.4);
+        }
+        .start-menu.open {
+            display: flex;
+        }
+        .start-sidebar {
+            width: 26px;
+            background: linear-gradient(180deg, #000080, #1084d0);
+            color: #c0c0c0;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            padding: 8px 4px;
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        .start-items {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 2px;
+        }
+        .start-item {
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .start-item:hover {
+            background-color: #000080;
+            color: #ffffff;
+        }
+        .start-item img {
+            width: 18px;
+            height: 18px;
+            image-rendering: pixelated;
+        }
+
+        /* Video Container */
+        .video-box {
+            background-color: #000000;
+            border: 2px inset #808080;
+            margin-top: 12px;
+            aspect-ratio: 4 / 3;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00ff00;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .video-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Winamp Mini Styling */
+        #win-winamp {
+            width: 290px;
+            background-color: #1f1f2b;
+            color: #00ff00;
+        }
+        #win-winamp .win-titlebar {
+            background: linear-gradient(90deg, #2b2b42, #4b4b6e);
+        }
+        .winamp-screen {
+            background: #000000;
+            color: #00ff00;
+            font-family: monospace;
+            padding: 8px;
+            margin: 6px;
+            border: 2px inset #555;
+            font-size: 12px;
+        }
+
+        /* Media Player Styling */
+        #win-mediaplayer {
+            width: 520px;
+        }
+        .mp-screen {
+            background-color: #000000;
+            border: 2px inset #808080;
+            margin: 6px;
+            aspect-ratio: 4 / 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #00ff00;
+            font-family: monospace;
+            font-size: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        .mp-screen video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+        }
+        .mp-info {
+            background-color: #000000;
+            color: #00ff00;
+            font-family: monospace;
+            font-size: 11px;
+            padding: 5px 8px;
+            margin: 0 6px 6px;
+            border: 2px inset #808080;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .mp-controls {
+            display: flex;
+            gap: 4px;
+            padding: 0 6px 6px;
+            flex-wrap: wrap;
+        }
+        .mp-btn {
+            background-color: #c0c0c0;
+            color: #000000;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #000000;
+            border-bottom: 2px solid #000000;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .mp-btn:active {
+            border-top: 2px solid #000000;
+            border-left: 2px solid #000000;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+        }
+
+        /* Projects Folder Grid */
+        .folder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+            gap: 14px;
+        }
+        /* Guestbook Form Styling */
+        .gb-form label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 8px;
+            margin-bottom: 3px;
+        }
+        .gb-form input, .gb-form textarea {
+            width: 100%;
+            background-color: #ffffff;
+            border-top: 2px solid #808080;
+            border-left: 2px solid #808080;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+            padding: 5px 6px;
+            font-family: "MS Sans Serif", "Tahoma", Arial, sans-serif;
+            font-size: 12px;
+            outline: none;
+        }
+        .gb-entry {
+            background-color: #f4f4f4;
+            border: 1px inset #c0c0c0;
+            padding: 8px 10px;
+            margin-top: 8px;
+            font-size: 12px;
+        }
+        .gb-entry-header {
+            font-weight: bold;
+            color: #000080;
+            margin-bottom: 3px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+        }
+        .folder-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            line-height: 1.25;
+            word-break: break-word;
+        }
+        .folder-item:hover {
+            background-color: #000080;
+            color: #ffffff;
+        }
+        .folder-item img {
+            width: 32px;
+            height: 32px;
+            image-rendering: pixelated;
+            margin-bottom: 4px;
+        }
+
+        /* MS Paint Styling */
+        #win-paint {
+            width: 580px;
+        }
+        .paint-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            padding: 6px;
+            background-color: #c0c0c0;
+            border-bottom: 1px solid #808080;
+            font-size: 11px;
+        }
+        .paint-colors {
+            display: flex;
+            gap: 2px;
+            flex-wrap: wrap;
+        }
+        .paint-swatch {
+            width: 18px;
+            height: 18px;
+            border: 1px solid #000;
+            cursor: pointer;
+        }
+        .paint-swatch.active {
+            outline: 2px solid #000080;
+            outline-offset: 1px;
+        }
+        .paint-canvas-wrap {
+            background-color: #808080;
+            border: 2px inset #808080;
+            margin: 6px;
+            padding: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #paint-canvas {
+            width: 100%;
+            height: 300px;
+            background-color: #ffffff;
+            cursor: crosshair;
+            touch-action: none;
+            display: block;
+        }
+
+        /* Sticker Book Styling — Classic Windows 98 Freeform GIF Flow */
+        #win-stickerbook {
+            width: 680px;
+        }
+        #win-stickerbook .win-content-body {
+            background-color: #ffffff;
+            padding: 18px;
+            overflow-y: auto;
+        }
+        .sticker-stream {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 16px 22px;
+        }
+        .sticker-free {
+            display: inline-block;
+            border: none;
+            background: transparent;
+            padding: 0;
+            transition: transform 0.15s ease;
+        }
+        .sticker-free:hover {
+            transform: scale(1.12) rotate(0deg) !important;
+            z-index: 2;
+        }
+        .sticker-free img {
+            display: block;
+            max-height: 110px;
+            max-width: 140px;
+            object-fit: contain;
+            image-rendering: pixelated;
+        }
+
+        /* Photo Album Styling */
+        #win-photoalbum {
+            width: 680px;
+        }
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+        }
+        .photo-card {
+            background: #f4f4f4;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #808080;
+            border-bottom: 2px solid #808080;
+            padding: 6px;
+            font-size: 11px;
+            text-align: center;
+        }
+        .photo-thumb {
+            background: #000000;
+            border: 1px inset #808080;
+            aspect-ratio: 4 / 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #c0c0c0;
+            font-family: monospace;
+            font-size: 10px;
+            margin-bottom: 6px;
+            overflow: hidden;
+        }
+        .photo-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .photo-caption {
+            font-weight: bold;
+            color: #000080;
+            line-height: 1.25;
+        }
+
+        /* Grow Your Flower Mini Game Styling */
+        #win-flower {
+            width: 340px;
+        }
+        .flower-stage-box {
+            background: linear-gradient(180deg, #008080 0%, #55aaaa 70%, #804000 70%, #402000 100%);
+            border: 2px inset #808080;
+            height: 170px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 14px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        .flower-sprite {
+            width: 96px;
+            height: 96px;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            transition: transform 0.2s steps(2);
+        }
+        .flower-sprite.bounce {
+            transform: translateY(-6px);
+        }
+        .flower-bar-wrap {
+            background: #dfdfdf;
+            border: 1px inset #808080;
+            height: 12px;
+            width: 100%;
+            margin-top: 3px;
+        }
+        .flower-bar-fill {
+            height: 100%;
+            transition: width 0.25s ease;
+        }
+
+        /* Market Ticker 98 / Currency & Crypto Converter Styling */
+        #win-ticker {
+            width: 440px;
+        }
+        .ticker-screen {
+            background-color: #000000;
+            color: #00ff00;
+            font-family: "Courier New", monospace;
+            border: 2px inset #808080;
+            padding: 8px;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+        .ticker-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 3px 2px;
+            border-bottom: 1px dashed #004400;
+        }
+        .ticker-row:last-child {
+            border-bottom: none;
+        }
+        .ticker-label {
+            color: #ffff00;
+            font-weight: bold;
+        }
+        .converter-box {
+            background-color: #dfdfdf;
+            border: 2px inset #808080;
+            padding: 10px;
+            font-size: 12px;
+        }
+        .converter-box input, .converter-box select {
+            background-color: #ffffff;
+            border-top: 2px solid #808080;
+            border-left: 2px solid #808080;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+            padding: 3px 5px;
+            font-family: "MS Sans Serif", "Tahoma", Arial, sans-serif;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Desktop Area -->
+    <div class="desktop" id="desktop"></div>
+
+    <!-- Windows Container -->
+    <div id="windows-container"></div>
+
+    <!-- Start Menu -->
+    <div class="start-menu" id="start-menu">
+        <div class="start-sidebar">Elçin Arpaçay 98</div>
+        <div class="start-items">
+            <div class="start-item" onclick="openWindow('projects'); toggleStartMenu();">
+                <img src="https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png" alt=""> Projects
+            </div>
+            <div class="start-item" onclick="openWindow('studio'); toggleStartMenu();">
+                <img src="https://win98icons.alexmeub.com/icons/png/paint_file-4.png" alt=""> Studio
+            </div>
+            <div class="start-item" onclick="openWindow('cv'); toggleStartMenu();">
+                <img src="https://win98icons.alexmeub.com/icons/png/notepad-2.png" alt=""> CV / Bio
+            </div>
+            <div class="start-item" onclick="openWindow('lectures'); toggleStartMenu();">
+                <img src="https://win98icons.alexmeub.com/icons/png/help_book_cool-4.png" alt=""> Lectures
+            </div>
+            <div class="start-item" onclick="openWindow('winamp'); toggleStartMenu();">
+                <img src="https://win98icons.alexmeub.com/icons/png/cd_audio_cd_a-4.png" alt=""> Winamp
+            </div>
+            <div class="start-item" onclick="openWindow('mediaplayer'); toggleStartMenu();">
+                <img src="https://win98icons.alexmeub.com/icons/png/multimedia-4.png" alt=""> Media Player
+            </div>
+            <div class="start-item" onclick="openWindow('paint'); toggleStartMenu();">
+                <img src="https://win98icons.alexmeub.com/icons/png/paint_old-0.png" alt=""> Paint
+            </div>
+            <div class="start-item" onclick="openWindow('stickerbook'); toggleStartMenu();">
+                <img src="https://win98icons.alexmeub.com/icons/png/themes-4.png" alt=""> Sticker Book
+            </div>
+            <div class="start-item" onclick="openWindow('photoalbum'); toggleStartMenu();">
+                <img src="https://win98icons.alexmeub.com/icons/png/camera-0.png" alt=""> Photo Album
+            </div>
+            <div class="start-item" onclick="openWindow('flower'); toggleStartMenu();">
+                <img src="https://win98icons.alexmeub.com/icons/png/tree-0.png" alt=""> My Flower
+            </div>
+            <div class="start-item" onclick="openWindow('ticker'); toggleStartMenu();">
+                <img src="https://win98icons.alexmeub.com/icons/png/calculator-0.png" alt=""> Market Ticker 98
+            </div>
+            <div class="start-item" onclick="openWindow('guestbook'); toggleStartMenu();">
+                <img src="https://win98icons.alexmeub.com/icons/png/address_book-0.png" alt=""> Sign My Guestbook
+            </div>
+            <hr style="border: 1px inset #fff; margin: 3px 0;">
+            <div class="start-item" onclick="openWindow('dontdmme'); toggleStartMenu();">
+                <img src="https://win98icons.alexmeub.com/icons/png/outlook_express-0.png" alt=""> Contact (Email)
+            </div>
+        </div>
+    </div>
+
+    <!-- Taskbar -->
+    <div class="taskbar">
+        <button class="start-btn" onclick="toggleStartMenu()">
+            <img src="https://win98icons.alexmeub.com/icons/png/windows-0.png" style="width:16px;height:16px;image-rendering:pixelated;" alt="">
+            <span>Start</span>
+        </button>
+        <div class="taskbar-tasks" id="taskbar-tasks"></div>
+        <div class="tray">
+            <span>🔊</span>
+            <span id="clock">12:00</span>
+        </div>
+    </div>
+
+    <script>
+        // Complete Project & System Data for Elçin Arpaçay
+        const ITEMS = [
+            {
+                id: 'projects',
+                label: 'Projects',
+                title: 'Projects',
+                icon: 'https://win98icons.alexmeub.com/icons/png/directory_closed-4.png',
+                isFolder: true
+            },
+            {
+                id: 'studio',
+                label: 'Studio',
+                title: 'Elçin Arpaçay Studio — Design & Commercial Illustration',
+                icon: 'https://win98icons.alexmeub.com/icons/png/paint_file-4.png',
+                isStudio: true
+            },
+            {
+                id: 'lectures',
+                label: 'Lectures',
+                title: 'Lectures, Talks & Workshops',
+                icon: 'https://win98icons.alexmeub.com/icons/png/help_book_cool-4.png',
+                meta: `<strong>Section:</strong> Lectures, Talks & Workshops<br><strong>Status:</strong> Archive & upcoming dates`,
+                body: `
+                    <p>Selected lectures, artist talks, panel discussions, and workshops by <strong>Elçin Arpaçay</strong> covering new media art, net art, AI image synthesis, and early internet aesthetics.</p>
+                    <hr style="border: 1px inset #c0c0c0; margin: 12px 0;">
+                    <p style="font-size:12px; color:#555;">Add lecture titles, institutions, dates, and video recordings here.</p>
+                `
+            },
+            {
+                id: 'cv',
+                label: 'CV / Bio',
+                title: 'CV / Bio',
+                icon: 'https://win98icons.alexmeub.com/icons/png/notepad-2.png',
+                meta: `<strong>Elçin Arpaçay</strong> — New Media Artist & Creative Director`,
+                body: `
+                    <p>Elçin Arpaçay works across video installation, net art, generative systems, AI image synthesis, and immersive audiovisual environments.</p>
+                    <p><strong>Contact:</strong> arpacayelcin@gmail.com</p>
+                `
+            },
+            {
+                id: 'mediaplayer',
+                label: 'Media Player',
+                title: 'Windows Media Player',
+                icon: 'https://win98icons.alexmeub.com/icons/png/multimedia-4.png',
+                isMediaPlayer: true
+            },
+            {
+                id: 'paint',
+                label: 'Paint',
+                title: 'untitled - Paint',
+                icon: 'https://win98icons.alexmeub.com/icons/png/paint_old-0.png',
+                isPaint: true
+            },
+            {
+                id: 'stickerbook',
+                label: 'Sticker Book',
+                title: 'Sticker Book ★ Sparkly GIF Archive',
+                icon: 'https://win98icons.alexmeub.com/icons/png/themes-4.png',
+                isStickerBook: true
+            },
+            {
+                id: 'photoalbum',
+                label: 'Photo Album',
+                title: 'Photo Album — Art Activities & Exhibitions',
+                icon: 'https://win98icons.alexmeub.com/icons/png/camera-0.png',
+                isPhotoAlbum: true
+            },
+            {
+                id: 'flower',
+                label: 'My Flower',
+                title: 'My Flower 98 — Daily Virtual Garden',
+                icon: 'https://win98icons.alexmeub.com/icons/png/tree-0.png',
+                isFlower: true
+            },
+            {
+                id: 'ticker',
+                label: 'Market Ticker',
+                title: 'Market Ticker 98 — Live Rates & Converter',
+                icon: 'https://win98icons.alexmeub.com/icons/png/calculator-0.png',
+                isTicker: true
+            },
+            {
+                id: 'guestbook',
+                label: 'Guestbook',
+                title: 'Sign My Guestbook',
+                icon: 'https://win98icons.alexmeub.com/icons/png/address_book-0.png',
+                isGuestbook: true
+            },
+            {
+                id: 'winamp',
+                label: 'Winamp',
+                title: 'Winamp 2.91',
+                icon: 'https://win98icons.alexmeub.com/icons/png/cd_audio_cd_a-4.png',
+                isWinamp: true
+            },
+            {
+                id: 'soft-tech',
+                label: 'Soft Tech',
+                title: 'Soft Tech: Study of Embodiment in the Age of Simulated Memory',
+                icon: 'https://win98icons.alexmeub.com/icons/png/computer_explorer-4.png',
+                meta: `<strong>Year:</strong> 2025<br><strong>Medium:</strong> 7-channel video installation<br><strong>Techniques:</strong> Net art, AI image processing, early internet interfaces, desktop compositing<br><strong>Curated by:</strong> Fırat Arapoğlu<br><strong>Exhibition:</strong> Phygital Doors, CKSM, Istanbul<br><strong>Duration:</strong> Loop | Site-adapted screen installation`,
+                body: `
+                    <p>Soft Tech: Study of Embodiment in the Age of Simulated Memory reworks the visual language of the early internet through contemporary generative and image-processing technologies, exploring the fragmented nature of online existence and the construction of digital identity.</p>
+                    <p>Pop-up windows, corrupted browsers, desktop loops, remnants of online forums, and displaced interface elements accumulate into a fragmented digital persona. Drawing from the openness, playfulness, and collective creativity associated with the early web, the work approaches these obsolete interfaces as traces of a fading digital culture.</p>
+                    <p>As synthetic versions of familiar interfaces are continuously reproduced, the distinction between personal memory and the internet’s collective archive begins to dissolve. Identity, data, and simulation become entangled, with each layer simultaneously recalling and reconstructing a version of the past.</p>
+                    <p>The seven-channel installation operates as a continuous loop, allowing interface layers to overlap, repeat, disappear, and re-emerge across multiple screens. Moving through these layers, the viewer encounters online identity not as a fixed image or singular persona, but as a relational and continuously shifting structure shaped by memory, technology, and simulation.</p>
+                `
+            },
+            {
+                id: 'disko19',
+                label: 'Disko’19',
+                title: 'DİSKO’19: A Subjective Proposal for Normalization',
+                icon: 'https://win98icons.alexmeub.com/icons/png/kodak_imaging-0.png',
+                meta: `<strong>Year:</strong> 2021<br><strong>Medium:</strong> Lightbox installation, collaborative artwork<br><strong>Artists:</strong> Elçin Arpaçay, Merve Heper, Emine Sandal<br><strong>Art direction:</strong> I ME CE<br><strong>Exhibition:</strong> DİSKO’19: A Subjective Proposal for Normalization, Passage Petits Champs, Istanbul`,
+                body: `
+                    <p>DİSKO’19: A Subjective Proposal for Normalization was developed during the COVID-19 lockdown as a collaborative artwork by Elçin Arpaçay, Merve Heper, and Emine Sandal. The three artists came together without ever physically meeting, communicating exclusively through online conversations and webcam sessions while movement restrictions and lockdown measures were in place.</p>
+                    <p>Starting from the idea of an “alternative quarantine,” the project explored the collective longing for entertainment, gathering, dancing, and disco at a time when these forms of sociality had been suspended. Rather than working toward a unified visual style, each artist brought her own artistic language, imagery, and approach into the process.</p>
+                    <p>The resulting work took the form of a lightbox installation, bringing three distinct artistic practices into one shared visual composition. The project also included a limited edition of 100 scarves and shawls derived from the visual language of the series.</p>
+                `
+            },
+            {
+                id: 'geishas',
+                label: 'Geishas & Gardens',
+                title: 'Geishas & Gardens',
+                icon: 'https://win98icons.alexmeub.com/icons/png/world-2.png',
+                meta: `<strong>Year:</strong> 2023<br><strong>Medium:</strong> 4,444 generative NFTs, hand-drawn pixel art<br><strong>Blockchain:</strong> Ethereum<br><strong>Format:</strong> On-chain world-building experience<br><strong>Techniques:</strong> Pixel art, generative systems, world-building, immersive 3D spatial design`,
+                body: `
+                    <p>Geishas & Gardens is an on-chain world-building project built around a collection of 4,444 generative NFTs, each originating from hand-drawn pixel artworks by Elçin Arpaçay and minted on Ethereum.</p>
+                    <p>Rooted in the visual language of pixel art, the project brings together graceful geishas, enchanted gardens, interdimensional yokai spirits, and a layered fictional mythology inspired by Japanese folklore.</p>
+                    <p>Selected works were recontextualized as 3D gallery installations, developed through architectural depth, precise lighting, volumetric atmosphere, and spatial narrative flow.</p>
+                    <p><strong>Core Team:</strong><br>
+                    • Elçin Arpaçay — Co-Founder & Artist<br>
+                    • Sinan Sipahiler — Co-Founder & Initial Concept<br>
+                    • Nilsu Öztürk — Creative Concept & World-Building<br>
+                    • Can Poyrazoğlu — Technical Lead & Development</p>
+                `
+            },
+            {
+                id: 'omaewa',
+                label: 'Omae Wa Mou Shindeiru',
+                title: 'Omae Wa Mou Shindeiru',
+                icon: 'https://win98icons.alexmeub.com/icons/png/msg_error-0.png',
+                meta: `<strong>Year:</strong> 2024<br><strong>Subtitle:</strong> “You’re Already Dead”<br><strong>Medium:</strong> Digital illustration, augmented reality experience, video<br><strong>Format:</strong> Speculative magazine cover`,
+                body: `
+                    <p>Omae Wa Mou Shindeiru is a digital illustration conceived in the visual language of a speculative magazine cover. The work forms part of Playtime Paradox, a hypothetical publication reflecting on the vulnerability of societal structures when fundamental aspects of human development become subject to the influence of machines.</p>
+                    <p>Through an augmented reality layer, the illustration extends into a moving image, introducing a second, time-based dimension to the work and transforming the magazine-like surface into an interactive digital experience.</p>
+                    <p>The title, taken from the Japanese phrase meaning “You’re already dead,” introduces a deliberately absurd and unsettling tension between play, technological intervention, and the consequences of allowing machines to increasingly mediate human development.</p>
+                `
+            },
+            {
+                id: 'fortuneteller',
+                label: 'Fortune Teller Fun!',
+                title: 'Fortune Teller Fun!',
+                icon: 'https://win98icons.alexmeub.com/icons/png/key_win-4.png',
+                meta: `<strong>Year:</strong> 2025<br><strong>Medium:</strong> Interactive net art<br><strong>Format:</strong> Web simulation, algorithmic oracle`,
+                body: `
+                    <p>Fortune Teller Fun! is an interactive net art work that reimagines the fortune-telling interfaces of the early internet through the logic of contemporary AI, data, and algorithmic systems.</p>
+                    <p>At the center of the simulation is Elcin, an interface-entity who functions as the face and oracle of the game. Neither entirely human nor entirely machine, she operates as a digital persona shaped by the visual and cultural history of feminine mysticism, the performative nature of digital embodiment, and the ways women have historically occupied, performed, and claimed space within the web.</p>
+                    <p>As algorithms increasingly interpret our behavior, generate possibilities, and claim to anticipate our futures, the distinction between divination and computation becomes deliberately unstable.</p>
+                    <div style="margin-top:14px; border:2px inset #808080; background:#000000; color:#00ff00; font-family:monospace; padding:12px;">
+                        <div style="font-weight:bold; margin-bottom:6px;">[ ORACLE.EXE — ASK ELCIN ]</div>
+                        <div style="font-size:11px; color:#b3ffb3; margin-bottom:8px;">Type a question for the algorithmic oracle:</div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <input id="oracle-input" type="text" placeholder="Will I survive the algorithm?" style="flex:1; min-width:160px; background:#111; color:#00ff00; border:1px solid #00ff00; padding:5px 7px; font-family:monospace; font-size:12px; outline:none;" onkeydown="if(event.key==='Enter') consultOracle()">
+                            <button type="button" onclick="consultOracle()" class="mp-btn" style="font-family:monospace;">Consult Oracle</button>
+                        </div>
+                        <div id="oracle-output" style="margin-top:10px; min-height:20px; font-size:12px; color:#ffffff; border-top:1px dashed #008000; padding-top:8px;">&gt; Awaiting your query...</div>
+                    </div>
+                `
+            },
+            {
+                id: 'custody',
+                label: 'Custody of Soft Things',
+                title: 'The Custody of Soft Things',
+                icon: 'https://win98icons.alexmeub.com/icons/png/chm-2.png',
+                meta: `<strong>Year:</strong> 2025<br><strong>Medium:</strong> Video art, animated poetry film<br><strong>Format:</strong> Digital animation, original poetry`,
+                body: `
+                    <p>The Custody of Soft Things emerged from the experience of losing not only a partner, but also the everyday life shared with two cats after a breakup. Through a surreal and tender visual language, the animation follows the imagined story of a woman who finds a way to reunite with one of the cats they once shared.</p>
+                    <div style="background:#f9f9f9; border-left:3px solid #000080; padding:10px 14px; font-style:italic; margin:10px 0;">
+                        There once were two lovers<br>who shared a bed, a cat,<br>and the quiet belief<br>that some things stay forever.<br><br>
+                        But one day, they broke.<br>Not with screams, not with blood<br>but with silence and boxes.<br>She packed nothing.<br>Only the memory of purring.<br>He kept the apartment. And the cat.<br>That was a mistake.<br><br>
+                        —🐈‍⬛—<br><br>
+                        No one saw it happen.<br>No doors were forced. No locks disturbed.<br>But one morning, the cat was elsewhere.<br>And it smelled like her.<br>It had followed a memory:<br>the hand that fed, the voice that hummed,<br>the nights they curled together<br>like commas in an unfinished sentence.<br><br>
+                        She hadn’t stolen him.<br>She had only taken back<br>what still circled her shadow.<br>Indefinitely. With love.<br>And a treat in her pocket.<br><br>
+                        —🐈‍⬛—<br><br>
+                        Now they live together<br>in a room of wilting plants and gentle ghosts.<br>Each night, they waltz slowly<br>through the hush between doorbells<br>where no one knocks, and nothing leaves.
+                    </div>
+                `,
+                videos: ['videos/custody-of-soft-things.mp4']
+            },
+            {
+                id: 'sonkare',
+                label: 'Son Kare',
+                title: 'Son Kare: Immersive Installation & Fluid Particles',
+                icon: 'https://win98icons.alexmeub.com/icons/png/movie_maker-0.png',
+                meta: `<strong>Year:</strong> 2025<br><strong>Medium:</strong> Immersive installation, video installation, fluid particle systems<br><strong>Concept & Creative Direction:</strong> Elçin Arpaçay<br><strong>Particle Systems & Video:</strong> Dilara Başköylü<br><strong>For:</strong> GAIN Original series Son Kare (Dir. Aytaç Çiçek)<br><strong>Exhibition:</strong> İstanbul Dijital Deneyim Merkezi`,
+                body: `
+                    <p>Developed for the GAIN Original series Son Kare, Son Kare: Immersive Installation & Fluid Particles translates the visual language of the series into an immersive spatial experience at İstanbul Dijital Deneyim Merkezi. Selected scenes and visual elements from the production were reinterpreted as large-scale video installations and fluid particle-based environments.</p>
+                    <p><strong>Starring:</strong> Uraz Kaygılaroğlu, Yiğit Özşener, Burcu Özberk, Cemal Hünal, Cahit Gök, Nizam Namidar.<br>Special thanks: İstanbul Dijital Deneyim Merkezi.</p>
+                `
+            },
+            {
+                id: 'asrin-lideri',
+                label: 'Asrın Lideri',
+                title: 'ASRIN LİDERİ: The Leader of the Century',
+                icon: 'https://win98icons.alexmeub.com/icons/png/camera-2.png',
+                meta: `<strong>Year:</strong> 2020<br><strong>Medium:</strong> Video installation<br><strong>Technology:</strong> StyleGAN2, GAN, AI-based image synthesis<br><strong>Text:</strong> Selections from From the Land of Exile to the Capital of Capitals by Sezai Karakoç`,
+                body: `
+                    <p>What happens when political image-making is outsourced to a machine trained on the internet? A synthetic leader appears. Black, white, Indian, Latino, English, Turkish, human, non-human, real, fictional. The face changes, but the rhetoric remains familiar.</p>
+                    <p>ASRIN LİDERİ: The Leader of the Century uses StyleGAN2 to produce a deliberately unstable political body assembled from the statistical patterns of online images and the visual codes associated with authority, nationalism, racial stereotypes, and the cult of the leader.</p>
+                    <p>The machine does not invent the fantasy of power. It only learns how to reproduce it.</p>
+                `,
+                videos: ['videos/asrin-lideri-1.mp4', 'videos/asrin-lideri-2.mp4']
+            },
+            {
+                id: 'youcanbe',
+                label: 'You Can Be Anything',
+                title: 'You Can Be Anything',
+                icon: 'https://win98icons.alexmeub.com/icons/png/media_player_file-2.png',
+                meta: `<strong>Year:</strong> 2024<br><strong>Medium:</strong> AI-generated short film<br><strong>Technologies:</strong> Midjourney, Runway ML, Hailuo AI (CPP)<br><strong>Written & Directed by:</strong> Elçin Arpaçay`,
+                body: `
+                    <p>You Can Be Anything is a darkly glamorous monologue delivered by a woman who has turned beauty into a weapon. Speaking from somewhere between fantasy, confession, and threat, she reflects on the power she was told beauty would give her, and the violence hidden beneath that promise.</p>
+                    <p>Her voice gradually collapses the distinction between victim and villain. Images generated through Midjourney are animated and composed through Hailuo AI, while the character’s narration is synthesized through Runway ML.</p>
+                `
+            },
+            {
+                id: 'dontdmme',
+                label: 'Don’t DM Me',
+                title: 'Don’t DM Me',
+                icon: 'https://win98icons.alexmeub.com/icons/png/outlook_express-0.png',
+                meta: `<strong>Year:</strong> 2026<br><strong>Medium:</strong> Video art<br><strong>Format:</strong> Single-channel video, simulated Windows 98 / Internet Explorer interface`,
+                body: `
+                    <p>Don’t DM Me is a video art work staged within a simulated Windows 98 and Internet Explorer environment. Looking directly toward the viewer from within the screen, the artist addresses the audience:</p>
+                    <p style="font-family:monospace; background:#efefef; padding:8px; border:1px inset #ccc;">
+                        don’t DM me, don’t pretend<br>
+                        if it’s real, hit send<br>
+                        skip the app, take the lead<br>
+                        <strong>arpacayelcin@gmail.com</strong> is what you need
+                    </p>
+                    <p>By placing this refusal inside the visual language of the early web, the simulated desktop becomes both a room and a boundary: a private digital space from which the artist remains visible, but chooses how she can be reached.</p>
+                `
+            },
+            {
+                id: 'netizens',
+                label: 'Netizens',
+                title: 'Netizens: Citizens of the Web',
+                icon: 'https://win98icons.alexmeub.com/icons/png/network_internet_pcs_installer-2.png',
+                meta: `<strong>Year:</strong> 2025<br><strong>Artists:</strong> Elçin Arpaçay, Dilara Başköylü | <strong>Sound:</strong> Granül<br><strong>Curator:</strong> Lalin Akalın | <strong>Venue:</strong> Hope Alkazar by Nike, Istanbul (X-TOPIA)<br><strong>Duration:</strong> 24 min`,
+                body: `
+                    <p>Netizens: Citizens of the Web is an immersive audiovisual installation exploring the transformation of the internet from a participatory and personal space into an increasingly platformized and algorithmically mediated environment.</p>
+                    <p>Developed over six months, the work traces the evolution of online culture through Web 1.0 (GeoCities, guestbooks, animated GIFs), Web 2.0 (social platforms, standardized interfaces), and Web 3.0 (blockchain, AI, decentralized ownership).</p>
+                    <p>The immersive installation premiered at Hope Alkazar in 2025 as part of X-TOPIA, accompanied by a live audiovisual performance and an original soundscape by Granül.</p>
+                `
+            },
+            {
+                id: 'kawaii',
+                label: 'Kawaii Holiday Market',
+                title: 'Kawaii Holiday Market: Sebastian Masuda Workshop',
+                icon: 'https://win98icons.alexmeub.com/icons/png/paint_old-0.png',
+                meta: `<strong>Year:</strong> 2024<br><strong>For:</strong> Tenten NYC | <strong>Venue:</strong> Ideal Glass Studios, New York<br><strong>Featuring:</strong> Sebastian Masuda 増田セバスチャン`,
+                body: `
+                    <p>Created for a special Kawaii Holiday Market: Sebastian Masuda Workshop event at Ideal Glass Studios in New York, this project was developed around a workshop by Sebastian Masuda, the Japanese artist and cultural pioneer widely recognized for Harajuku’s kawaii and decora culture.</p>
+                    <p>The project brought together video art, editorial imagery, poster designs, and limited-edition clutch designs. Special thanks to Ayaka May and Jon Karanis.</p>
+                `
+            },
+            {
+                id: 'mermaid',
+                label: 'Born to Explore',
+                title: 'Born to Explore the Seven Seas, Cursed to Be a New Media Artist in Türkiye',
+                icon: 'https://win98icons.alexmeub.com/icons/png/globe_map-2.png',
+                meta: `<strong>Year:</strong> 2025<br><strong>Medium:</strong> Video art, interactive interface simulation`,
+                body: `
+                    <p>Born to Explore the Seven Seas, Cursed to Be a New Media Artist in Türkiye places the artist inside a simulated underwater world, appearing as a mermaid behind the screen. An interface offers a series of commands: INTERACT / FEED / EXPLORE / QUIT.</p>
+                    <p>Behind its playful surface, the work reflects on the conditions of producing new media art in Türkiye. The mermaid is free to explore the seven seas, at least in theory. The artist, meanwhile, remains contained within the interface.</p>
+                `
+            },
+            {
+                id: 'hologram',
+                label: 'Hologram',
+                title: 'Hologram',
+                icon: 'https://win98icons.alexmeub.com/icons/png/users-2.png',
+                meta: `<strong>Year:</strong> 2026<br><strong>Medium:</strong> Video art, AI-generated video`,
+                body: `
+                    <p>Hologram is a video in which the artist dances with an AI-generated version of herself.</p>
+                    <p>The two figures occupy the same frame, moving together as if they belong to the same physical space. A hologram usually promises another presence. Here, that presence happens to be yourself.</p>
+                `
+            },
+            {
+                id: 'afterlife',
+                label: 'Afterlife of Computation',
+                title: 'Afterlife of Computation',
+                icon: 'https://win98icons.alexmeub.com/icons/png/recycle_bin_full-4.png',
+                meta: `<strong>Year:</strong> 2025<br><strong>Medium:</strong> Single-channel video installation<br><strong>Exhibition:</strong> Human and Machine, Barın Han, Istanbul<br><strong>Curators:</strong> Prof. Dr. Merve Güven Özkerim, Başak Burcu Apaydın`,
+                body: `
+                    <p>A study on the afterlife of computation and the material fragility of progress, engaging with materials that once promised the future, now suspended in obsolescence.</p>
+                    <p>Every new system produces its own residue: materials, devices, and physical traces that persist as the technology around them changes. The work lingers in the space between technological usefulness and material disappearance.</p>
+                `
+            },
+            {
+                id: 'chaos',
+                label: 'A Life in Chaos',
+                title: 'A Life in Chaos Since Birth',
+                icon: 'https://win98icons.alexmeub.com/icons/png/loudspeaker_rays-0.png',
+                meta: `<strong>Year:</strong> 2020<br><strong>Medium:</strong> Archival video collage (Family archive, piano performances)`,
+                body: `
+                    <p>A Life in Chaos Since Birth is a compilation of piano performances recorded at different ages, predominantly filmed by the artist’s father. Reassembled years later, the recordings become an accidental record of the artist growing up in front of her father’s camera.</p>
+                `,
+                videos: ['videos/a-life-in-chaos.mp4']
+            },
+            {
+                id: 'happiest',
+                label: 'Happiest Place on Earth',
+                title: 'The Happiest Place on Earth, They Said',
+                icon: 'https://win98icons.alexmeub.com/icons/png/image_old_jpeg-0.png',
+                meta: `<strong>Year:</strong> 1995<br><strong>Exhibition:</strong> One-Off Movie Festival, Valencia & Gol, Norway (2023)`,
+                body: `
+                    <p>Filmed by the artist’s father at Disneyland in 1995, the video captures the artist attempting to sit down and immediately falling flat on the ground. Her father picks her up, puts her back on her feet, and she walks away.</p>
+                    <p>The happiest place on earth, apparently.</p>
+                `
+            },
+            {
+                id: 'crimean',
+                label: 'Crimean Memorial Church',
+                title: 'Crimean Memorial Church Immersive Mapping',
+                icon: 'https://win98icons.alexmeub.com/icons/png/loudspeaker_muted-0.png',
+                meta: `<strong>Series:</strong> Candle Experience (Nova Altera Ensemble)<br><strong>Schedule:</strong> Every Sunday at 19:00`,
+                body: `
+                    <p>Starting with the idea of translating music into a visual language within the setting of Crimean Memorial Church, we created a site-specific audiovisual work for the Candle Experience recital series, transforming the performances of Nova Altera Ensemble into moving visual compositions through audio analysis.</p>
+                    <p><strong>Live Schedule:</strong> The A/V show can be experienced live at the church every Sunday at 19:00.</p>
+                `
+            },
+            {
+                id: 'godsees',
+                label: 'God Sees the One',
+                title: 'God Sees the One Who Burns',
+                icon: 'https://win98icons.alexmeub.com/icons/png/console_prompt-0.png',
+                meta: `<strong>Medium:</strong> GIF, net art, video, stop-motion`,
+                body: `
+                    <p>God Sees the One Who Burns is an experimental GIF, net art, video, and stop-motion project by Elçin Arpaçay.</p>
+                `
+            },
+            {
+                id: 'allegro',
+                label: 'Allegro Lounge',
+                title: 'Allegro Lounge',
+                icon: 'https://win98icons.alexmeub.com/icons/png/cd_drive-0.png',
+                meta: `<strong>Project:</strong> Allegro Lounge<br><strong>Status:</strong> Details coming soon`,
+                body: `
+                    <p>Project description, credits, and visuals for <strong>Allegro Lounge</strong> will be added here.</p>
+                `
+            },
+            {
+                id: 'deadlygames',
+                label: 'Deadly Games',
+                title: 'Deadly Games',
+                icon: 'https://win98icons.alexmeub.com/icons/png/joystick-0.png',
+                meta: `<strong>Project:</strong> Deadly Games<br><strong>Status:</strong> Details coming soon`,
+                body: `
+                    <p>Project description, credits, and visuals for <strong>Deadly Games</strong> will be added here.</p>
+                `
+            },
+            {
+                id: 'dreamnet',
+                label: 'Dreamnet',
+                title: 'Dreamnet',
+                icon: 'https://win98icons.alexmeub.com/icons/png/msie1-2.png',
+                meta: `<strong>Project:</strong> Dreamnet<br><strong>Status:</strong> Details coming soon`,
+                body: `
+                    <p>Project description, credits, and visuals for <strong>Dreamnet</strong> will be added here.</p>
+                `
+            },
+            {
+                id: 'hallucination',
+                label: 'Hallucination Engine',
+                title: 'Hallucination Engine',
+                icon: 'https://win98icons.alexmeub.com/icons/png/defragment-0.png',
+                meta: `<strong>Project:</strong> Hallucination Engine<br><strong>Status:</strong> Details coming soon`,
+                body: `
+                    <p>Project description, credits, and visuals for <strong>Hallucination Engine</strong> will be added here.</p>
+                `
+            },
+            {
+                id: 'jonchocolate',
+                label: 'Jön Chocolate',
+                title: 'Jön Chocolate',
+                icon: 'https://win98icons.alexmeub.com/icons/png/certificate-0.png',
+                meta: `<strong>Project:</strong> Jön Chocolate<br><strong>Status:</strong> Details coming soon`,
+                body: `
+                    <p>Project description, credits, and visuals for <strong>Jön Chocolate</strong> will be added here.</p>
+                `
+            },
+            {
+                id: 'babazula',
+                label: 'Baba Zula',
+                title: 'Baba Zula',
+                icon: 'https://win98icons.alexmeub.com/icons/png/midi_bl-0.png',
+                meta: `<strong>Project:</strong> Baba Zula<br><strong>Status:</strong> Details coming soon`,
+                body: `
+                    <p>Project description, credits, and visuals for <strong>Baba Zula</strong> will be added here.</p>
+                `
+            },
+            {
+                id: 'shiftfemme',
+                label: 'Shift + Femme',
+                title: 'Shift + Femme: Navigating Cyber Realms',
+                icon: 'https://win98icons.alexmeub.com/icons/png/modem-0.png',
+                meta: `<strong>Project:</strong> Shift + Femme: Navigating Cyber Realms<br><strong>Status:</strong> Details coming soon`,
+                body: `
+                    <p>Project description, credits, and visuals for <strong>Shift + Femme: Navigating Cyber Realms</strong> will be added here.</p>
+                `
+            }
+        ];
+
+        // Photo Album Archive (Add your own photos to images/ folder)
+        const PHOTO_ALBUM = [
+            { src: 'images/album-1.jpg', caption: 'Exhibition View — 2025' },
+            { src: 'images/album-2.jpg', caption: 'Studio Process' },
+            { src: 'images/album-3.jpg', caption: 'Installation Setup' },
+            { src: 'images/album-4.jpg', caption: 'Live A/V Performance' },
+            { src: 'images/album-5.jpg', caption: 'Talk / Workshop' },
+            { src: 'images/album-6.jpg', caption: 'Archive Moment' }
+        ];
+
+        // Collect all videos from projects for the Random Video Player
+        const VIDEO_PLAYLIST = [];
+        ITEMS.forEach(item => {
+            if (item.videos && item.videos.length > 0) {
+                item.videos.forEach((src, idx) => {
+                    const part = item.videos.length > 1 ? ` (Part ${idx + 1})` : '';
+                    VIDEO_PLAYLIST.push({
+                        title: item.title + part,
+                        src: src,
+                        projectId: item.id
+                    });
+                });
+            }
+        });
+        let currentVideoIdx = Math.floor(Math.random() * Math.max(1, VIDEO_PLAYLIST.length));
+
+        let zIndexCounter = 100;
+        const openWindows = new Set();
+
+        const desktopEl = document.getElementById('desktop');
+        const windowsContainer = document.getElementById('windows-container');
+        const taskbarTasks = document.getElementById('taskbar-tasks');
+
+        function initDesktop() {
+            ITEMS.forEach(item => {
+                // Desktop Icon
+                const iconDiv = document.createElement('div');
+                iconDiv.className = 'desktop-icon';
+                iconDiv.title = item.title;
+                iconDiv.innerHTML = `<img class="win-icon-img" src="${item.icon}" alt=""><span>${item.label}</span>`;
+                iconDiv.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    document.querySelectorAll('.desktop-icon').forEach(el => el.classList.remove('selected'));
+                    iconDiv.classList.add('selected');
+                    openWindow(item.id);
+                });
+                desktopEl.appendChild(iconDiv);
+
+                // Window Element
+                const win = document.createElement('div');
+                win.className = 'win-window';
+                win.id = `win-${item.id}`;
+
+                if (item.isWinamp) {
+                    win.innerHTML = `
+                        <div class="win-titlebar">
+                            <div class="win-titlebar-left"><img src="${item.icon}" alt=""><span>Winamp 2.91</span></div>
+                            <div class="win-controls">
+                                <button class="win-btn" onclick="closeWindow('${item.id}')">×</button>
+                            </div>
+                        </div>
+                        <div class="winamp-screen">
+                            <div>1. Netizens_Live_Mix.mp3 [04:12]</div>
+                            <div style="margin-top:6px; display:flex; gap:6px;">
+                                <button onclick="this.parentElement.previousElementSibling.textContent='▶ Playing: Netizens_Live_Mix.mp3'" style="background:#333; color:#0f0; border:1px solid #0f0; padding:1px 6px; cursor:pointer;">▶</button>
+                                <button onclick="this.parentElement.previousElementSibling.textContent='⏸ Paused'" style="background:#333; color:#0f0; border:1px solid #0f0; padding:1px 6px; cursor:pointer;">⏸</button>
+                                <button onclick="this.parentElement.previousElementSibling.textContent='■ Stopped'" style="background:#333; color:#0f0; border:1px solid #0f0; padding:1px 6px; cursor:pointer;">■</button>
+                            </div>
+                        </div>
+                    `;
+                } else if (item.isMediaPlayer) {
+                    win.innerHTML = `
+                        <div class="win-titlebar">
+                            <div class="win-titlebar-left"><img src="${item.icon}" alt=""><span>Windows Media Player</span></div>
+                            <div class="win-controls">
+                                <button class="win-btn" onclick="closeWindow('${item.id}')">×</button>
+                            </div>
+                        </div>
+                        <div class="win-menubar"><span>File</span><span>View</span><span>Play</span><span>Help</span></div>
+                        <div class="mp-screen" id="mp-screen"></div>
+                        <div class="mp-info">
+                            <span id="mp-title" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Ready</span>
+                            <span id="mp-counter">0 / 0</span>
+                        </div>
+                        <div class="mp-controls">
+                            <button class="mp-btn" onclick="prevVideo()">⏮ Prev</button>
+                            <button class="mp-btn" onclick="nextVideo()">Next ⏭</button>
+                            <button class="mp-btn" onclick="shuffleVideo()">🔀 Random</button>
+                            <button class="mp-btn" onclick="openCurrentVideoProject()" style="margin-left:auto;">📄 Open Project</button>
+                        </div>
+                        <div class="win-statusbar"><div class="win-status-panel" id="mp-status">Playing random clip</div><div class="win-status-panel" style="flex:0 0 110px;">Elçin Arpaçay OS</div></div>
+                    `;
+                } else if (item.isPaint) {
+                    const palette = ['#000000','#808080','#800000','#808000','#008000','#008080','#000080','#800080','#ff0000','#ffff00','#00ff00','#00ffff','#0000ff','#ff00ff','#ff99cc','#ffffff'];
+                    const swatches = palette.map((c, idx) => `<div class="paint-swatch ${idx === 0 ? 'active' : ''}" style="background:${c};" onclick="setPaintColor('${c}', this)" title="${c}"></div>`).join('');
+                    win.innerHTML = `
+                        <div class="win-titlebar">
+                            <div class="win-titlebar-left"><img src="${item.icon}" alt=""><span>untitled - Paint</span></div>
+                            <div class="win-controls">
+                                <button class="win-btn" onclick="closeWindow('${item.id}')">×</button>
+                            </div>
+                        </div>
+                        <div class="win-menubar"><span>File</span><span>Edit</span><span>View</span><span>Image</span><span>Colors</span><span>Help</span></div>
+                        <div class="paint-toolbar">
+                            <div class="paint-colors">${swatches}</div>
+                            <label style="display:flex; align-items:center; gap:4px;">Size:
+                                <input type="range" id="paint-size" min="1" max="24" value="4" style="width:70px;">
+                            </label>
+                            <button type="button" class="mp-btn" onclick="setPaintColor('#ffffff', null)">Eraser</button>
+                            <button type="button" class="mp-btn" onclick="clearPaintCanvas()">Clear</button>
+                        </div>
+                        <div class="paint-canvas-wrap">
+                            <canvas id="paint-canvas"></canvas>
+                        </div>
+                        <div style="display:flex; gap:6px; padding:0 6px 6px; flex-wrap:wrap;">
+                            <button type="button" class="mp-btn" onclick="downloadPaint()">Download PNG</button>
+                            <button type="button" class="mp-btn" onclick="sendPaintEmail()">Send to Elçin</button>
+                            <span id="paint-status" style="font-size:11px; color:#000080; align-self:center; margin-left:4px;"></span>
+                        </div>
+                        <div class="win-statusbar"><div class="win-status-panel">Draw something &amp; send it to arpacayelcin@gmail.com</div><div class="win-status-panel" style="flex:0 0 110px;">Elçin Arpaçay OS</div></div>
+                    `;
+                } else if (item.isStickerBook) {
+                    const stickers = [
+                        { src: 'images/sticker-1.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/themes-4.png', size: 64, rot: -6 },
+                        { src: 'images/sticker-2.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/world-2.png', size: 48, rot: 5 },
+                        { src: 'images/sticker-3.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/cd_audio_cd_a-4.png', size: 78, rot: -3 },
+                        { src: 'images/sticker-4.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/outlook_express-0.png', size: 54, rot: 8 },
+                        { src: 'images/sticker-5.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/paint_file-4.png', size: 70, rot: -5 },
+                        { src: 'images/sticker-6.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/key_win-4.png', size: 44, rot: 7 },
+                        { src: 'images/sticker-7.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/camera-2.png', size: 68, rot: -4 },
+                        { src: 'images/sticker-8.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/joystick-0.png', size: 56, rot: 6 },
+                        { src: 'images/sticker-9.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/globe_map-2.png', size: 80, rot: -2 },
+                        { src: 'images/sticker-10.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/msie1-2.png', size: 50, rot: 4 },
+                        { src: 'images/sticker-11.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/notepad-2.png', size: 62, rot: -7 },
+                        { src: 'images/sticker-12.gif', fallback: 'https://win98icons.alexmeub.com/icons/png/loudspeaker_rays-0.png', size: 72, rot: 3 }
+                    ];
+                    const stickersHtml = stickers.map(s => `
+                        <div class="sticker-free" style="transform: rotate(${s.rot}deg);">
+                            <img src="${s.src}" onerror="this.onerror=null; this.src='${s.fallback}';" style="width:${s.size}px; height:${s.size}px;" alt="">
+                        </div>
+                    `).join('');
+                    win.innerHTML = `
+                        <div class="win-titlebar">
+                            <div class="win-titlebar-left"><img src="${item.icon}" alt=""><span>Sticker Book</span></div>
+                            <div class="win-controls">
+                                <button class="win-btn" onclick="closeWindow('${item.id}')">×</button>
+                            </div>
+                        </div>
+                        <div class="win-menubar"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
+                        <div class="win-content-body">
+                            <div class="sticker-stream">${stickersHtml}</div>
+                        </div>
+                        <div class="win-statusbar"><div class="win-status-panel">${stickers.length} sticker(s)</div><div class="win-status-panel" style="flex:0 0 110px;">Elçin Arpaçay OS</div></div>
+                    `;
+                } else if (item.isPhotoAlbum) {
+                    const photosHtml = PHOTO_ALBUM.map(p => `
+                        <div class="photo-card">
+                            <div class="photo-thumb">
+                                <img src="${p.src}" alt="${escapeHtml(p.caption)}" onerror="this.style.display='none'; this.parentElement.textContent='[ ${p.src} ]';">
+                            </div>
+                            <div class="photo-caption">${escapeHtml(p.caption)}</div>
+                        </div>
+                    `).join('');
+                    win.innerHTML = `
+                        <div class="win-titlebar">
+                            <div class="win-titlebar-left"><img src="${item.icon}" alt=""><span>Photo Album — Art Activities</span></div>
+                            <div class="win-controls">
+                                <button class="win-btn" onclick="closeWindow('${item.id}')">×</button>
+                            </div>
+                        </div>
+                        <div class="win-menubar"><span>File</span><span>View</span><span>Album</span><span>Help</span></div>
+                        <div class="win-content-body">
+                            <h2>Photo Album</h2>
+                            <div class="win-meta">Archive of exhibitions, studio moments, performances, talks, and artistic activities. Add photos to the <strong>images/</strong> folder as <code>album-1.jpg</code>, <code>album-2.jpg</code>, etc.</div>
+                            <div class="photo-grid">${photosHtml}</div>
+                        </div>
+                        <div class="win-statusbar"><div class="win-status-panel">${PHOTO_ALBUM.length} photo(s)</div><div class="win-status-panel" style="flex:0 0 110px;">Elçin Arpaçay OS</div></div>
+                    `;
+                } else if (item.isFlower) {
+                    win.innerHTML = `
+                        <div class="win-titlebar">
+                            <div class="win-titlebar-left"><img src="${item.icon}" alt=""><span>My Flower 98</span></div>
+                            <div class="win-controls">
+                                <button class="win-btn" onclick="closeWindow('${item.id}')">×</button>
+                            </div>
+                        </div>
+                        <div class="win-menubar"><span>Garden</span><span>Care</span><span>Help</span></div>
+                        <div class="win-content-body" style="padding:12px;">
+                            <div class="flower-stage-box">
+                                <svg id="flower-sprite" class="flower-sprite" viewBox="0 0 16 16" shape-rendering="crispEdges"></svg>
+                            </div>
+                            <div id="flower-stage-name" style="font-weight:bold; text-align:center; color:#000080; margin-bottom:8px;">Stage 1: Little Seed</div>
+                            <div style="font-size:11px; margin-bottom:6px;">
+                                Water: <span id="flower-water-txt">50%</span>
+                                <div class="flower-bar-wrap"><div id="flower-water-bar" class="flower-bar-fill" style="width:50%; background:#000080;"></div></div>
+                            </div>
+                            <div style="font-size:11px; margin-bottom:8px;">
+                                Growth: <span id="flower-growth-txt">0%</span>
+                                <div class="flower-bar-wrap"><div id="flower-growth-bar" class="flower-bar-fill" style="width:0%; background:#008000;"></div></div>
+                            </div>
+                            <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-bottom:8px;">
+                                <button type="button" class="mp-btn" onclick="careFlower('water')">Water</button>
+                                <button type="button" class="mp-btn" onclick="careFlower('sun')">Sun</button>
+                                <button type="button" class="mp-btn" onclick="careFlower('love')">Talk</button>
+                                <button type="button" class="mp-btn" onclick="resetFlower()">Reset</button>
+                            </div>
+                            <div id="flower-msg" style="font-size:11px; text-align:center; color:#333; min-height:16px;">Check in every day to help it bloom!</div>
+                        </div>
+                        <div class="win-statusbar"><div class="win-status-panel" id="flower-streak">Day 1</div><div class="win-status-panel" style="flex:0 0 110px;">Elçin Arpaçay OS</div></div>
+                    `;
+                } else if (item.isTicker) {
+                    win.innerHTML = `
+                        <div class="win-titlebar">
+                            <div class="win-titlebar-left"><img src="${item.icon}" alt=""><span>Market Ticker 98 — Live Rates &amp; Converter</span></div>
+                            <div class="win-controls">
+                                <button class="win-btn" onclick="closeWindow('${item.id}')">×</button>
+                            </div>
+                        </div>
+                        <div class="win-menubar"><span>Market</span><span>View</span><span>Convert</span><span>Help</span></div>
+                        <div class="win-content-body" style="padding:12px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                                <strong style="color:#000080;">[ LIVE STOCK &amp; CRYPTO BOARD ]</strong>
+                                <button type="button" class="mp-btn" onclick="fetchMarketRates()">Refresh</button>
+                            </div>
+                            <div class="ticker-screen" id="ticker-board">
+                                <div style="color:#b3ffb3;">Loading live market data...</div>
+                            </div>
+                            <div class="converter-box">
+                                <div style="font-weight:bold; color:#000080; margin-bottom:6px;">Currency Converter</div>
+                                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                                    <input type="number" id="conv-amount" value="1" min="0" step="any" style="width:90px;" oninput="convertCurrency()">
+                                    <select id="conv-from" onchange="convertCurrency()">
+                                        <option value="USD">USD ($)</option>
+                                        <option value="EUR">EUR (€)</option>
+                                        <option value="TRY">TRY (₺)</option>
+                                        <option value="JPY">JPY (¥)</option>
+                                        <option value="BTC">BTC</option>
+                                        <option value="ETH">ETH</option>
+                                    </select>
+                                    <span style="font-weight:bold;">&rarr;</span>
+                                    <select id="conv-to" onchange="convertCurrency()">
+                                        <option value="TRY">TRY (₺)</option>
+                                        <option value="USD">USD ($)</option>
+                                        <option value="EUR">EUR (€)</option>
+                                        <option value="JPY">JPY (¥)</option>
+                                        <option value="BTC">BTC</option>
+                                        <option value="ETH">ETH</option>
+                                    </select>
+                                </div>
+                                <div id="conv-result" style="margin-top:8px; background:#000000; color:#00ff00; font-family:monospace; padding:6px 8px; border:1px inset #808080; font-size:13px;">= --</div>
+                            </div>
+                        </div>
+                        <div class="win-statusbar"><div class="win-status-panel" id="ticker-status">Ready</div><div class="win-status-panel" style="flex:0 0 110px;">Elçin Arpaçay OS</div></div>
+                    `;
+                } else if (item.isGuestbook) {
+                    win.innerHTML = `
+                        <div class="win-titlebar">
+                            <div class="win-titlebar-left"><img src="${item.icon}" alt=""><span>Sign My Guestbook — Notepad</span></div>
+                            <div class="win-controls">
+                                <button class="win-btn" onclick="closeWindow('${item.id}')">×</button>
+                            </div>
+                        </div>
+                        <div class="win-menubar"><span>File</span><span>Edit</span><span>Sign</span><span>Help</span></div>
+                        <div class="win-content-body">
+                            <h2>Sign My Guestbook</h2>
+                            <div class="win-meta">Leave a note, say hi, or send a message directly to <strong>arpacayelcin@gmail.com</strong>.</div>
+                            <form class="gb-form" onsubmit="submitGuestbook(event)">
+                                <label for="gb-name">Name / Handle:</label>
+                                <input id="gb-name" type="text" placeholder="e.g. CyberVisitor98" required>
+                                <label for="gb-email">Your Email (optional):</label>
+                                <input id="gb-email" type="email" placeholder="you@example.com">
+                                <label for="gb-msg">Message:</label>
+                                <textarea id="gb-msg" rows="4" placeholder="Write your note here..." required></textarea>
+                                <div style="display:flex; gap:6px; margin-top:10px; flex-wrap:wrap;">
+                                    <button type="submit" class="mp-btn">Send Email &amp; Sign</button>
+                                    <button type="button" class="mp-btn" onclick="copyArtistEmail(this)">Copy Email</button>
+                                </div>
+                            </form>
+                            <div id="gb-status" style="margin-top:8px; font-size:11px; color:#000080;"></div>
+                            <hr style="border: 1px inset #c0c0c0; margin: 14px 0 8px;">
+                            <div style="font-weight:bold; font-size:12px;">Recent Signatures</div>
+                            <div id="gb-entries"></div>
+                        </div>
+                        <div class="win-statusbar"><div class="win-status-panel">arpacayelcin@gmail.com</div><div class="win-status-panel" style="flex:0 0 110px;">Elçin Arpaçay OS</div></div>
+                    `;
+                } else if (item.isFolder) {
+                    const folderItems = ITEMS.filter(i => !i.isFolder && !i.isStudio && !i.isWinamp && !i.isMediaPlayer && !i.isGuestbook && !i.isPaint && !i.isStickerBook && !i.isPhotoAlbum && !i.isFlower && !i.isTicker && i.id !== 'lectures')
+                        .map(p => `<div class="folder-item" title="${p.title}" onclick="openWindow('${p.id}')"><img src="${p.icon}" alt=""><span>${p.label}</span></div>`).join('');
+                    win.innerHTML = `
+                        <div class="win-titlebar">
+                            <div class="win-titlebar-left"><img src="${item.icon}" alt=""><span>C:\\Elçin Arpaçay\\Projects</span></div>
+                            <div class="win-controls">
+                                <button class="win-btn" onclick="closeWindow('${item.id}')">×</button>
+                            </div>
+                        </div>
+                        <div class="win-menubar"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
+                        <div class="win-content-body"><div class="folder-grid">${folderItems}</div></div>
+                        <div class="win-statusbar"><div class="win-status-panel">${ITEMS.length - 11} object(s)</div><div class="win-status-panel" style="flex:0 0 110px;">Elçin Arpaçay OS</div></div>
+                    `;
+                } else if (item.isStudio) {
+                    const studioIds = ['kawaii', 'jonchocolate', 'allegro', 'babazula', 'disko19'];
+                    const studioItems = ITEMS.filter(i => studioIds.includes(i.id))
+                        .map(p => `<div class="folder-item" title="${p.title}" onclick="openWindow('${p.id}')"><img src="${p.icon}" alt=""><span>${p.label}</span></div>`).join('');
+                    win.innerHTML = `
+                        <div class="win-titlebar">
+                            <div class="win-titlebar-left"><img src="${item.icon}" alt=""><span>C:\\Elçin Arpaçay\\Studio</span></div>
+                            <div class="win-controls">
+                                <button class="win-btn" onclick="closeWindow('${item.id}')">×</button>
+                            </div>
+                        </div>
+                        <div class="win-menubar"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
+                        <div class="win-content-body">
+                            <h2>Elçin Arpaçay Studio</h2>
+                            <div class="win-meta">Design projects, commercial illustrations, editorial visuals, and brand collaborations.</div>
+                            <div class="folder-grid" style="margin-top:12px;">${studioItems}</div>
+                            <hr style="border: 1px inset #c0c0c0; margin: 16px 0 8px;">
+                            <p style="font-size:12px; color:#555;">New commercial design &amp; illustration works will be added here.</p>
+                        </div>
+                        <div class="win-statusbar"><div class="win-status-panel">${studioIds.length} object(s)</div><div class="win-status-panel" style="flex:0 0 110px;">Elçin Arpaçay OS</div></div>
+                    `;
+                } else {
+                    const videosHtml = (item.videos || []).map(v => `
+                        <div class="video-box">
+                            <video controls src="${v}" onerror="this.style.display='none'; this.parentElement.innerHTML='[Video file: ${v} — add to videos/ folder]';"></video>
+                        </div>
+                    `).join('');
+
+                    win.innerHTML = `
+                        <div class="win-titlebar">
+                            <div class="win-titlebar-left"><img src="${item.icon}" alt=""><span>${item.title}</span></div>
+                            <div class="win-controls">
+                                <button class="win-btn" onclick="closeWindow('${item.id}')">×</button>
+                            </div>
+                        </div>
+                        <div class="win-menubar"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
+                        <div class="win-content-body">
+                            <h2>${item.title}</h2>
+                            ${item.meta ? `<div class="win-meta">${item.meta}</div>` : ''}
+                            ${item.body || ''}
+                            ${videosHtml}
+                        </div>
+                        <div class="win-statusbar"><div class="win-status-panel">Ready</div><div class="win-status-panel" style="flex:0 0 110px;">Elçin Arpaçay OS</div></div>
+                    `;
+                }
+
+                // Focus & Drag logic
+                win.addEventListener('mousedown', () => focusWindow(item.id));
+                makeDraggable(win, win.querySelector('.win-titlebar'));
+                windowsContainer.appendChild(win);
+            });
+        }
+
+        function openWindow(id) {
+            const win = document.getElementById(`win-${id}`);
+            if (!win) return;
+            const wasClosed = !win.classList.contains('open');
+            win.classList.add('open');
+
+            // First window opens centered; subsequent windows stagger like Windows 98 pop-ups
+            if (wasClosed && !win.dataset.positioned) {
+                const winWidth = Math.min(win.offsetWidth || 620, window.innerWidth * 0.94);
+                const winHeight = Math.min(win.offsetHeight || 420, window.innerHeight * 0.84);
+                const maxLeft = Math.max(16, window.innerWidth - winWidth - 16);
+                const maxTop = Math.max(16, window.innerHeight - winHeight - 48);
+
+                if (openWindows.size === 0) {
+                    win.style.transform = 'none';
+                    win.style.left = Math.round(Math.max(12, (window.innerWidth - winWidth) / 2)) + 'px';
+                    win.style.top = Math.round(Math.max(16, (window.innerHeight - winHeight - 34) / 2)) + 'px';
+                } else {
+                    const count = openWindows.size;
+                    const cascadeX = ((count * 38) % Math.max(120, maxLeft * 0.85)) + (Math.random() * 80 - 20);
+                    const cascadeY = ((count * 32) % Math.max(100, maxTop * 0.8)) + (Math.random() * 60 - 15);
+
+                    win.style.transform = 'none';
+                    win.style.left = Math.round(Math.min(maxLeft, Math.max(12, cascadeX))) + 'px';
+                    win.style.top = Math.round(Math.min(maxTop, Math.max(16, cascadeY))) + 'px';
+                }
+                win.dataset.positioned = 'true';
+            }
+
+            focusWindow(id);
+            openWindows.add(id);
+            if (id === 'mediaplayer') {
+                shuffleVideo();
+            }
+            if (id === 'guestbook') {
+                renderGuestbookEntries();
+            }
+            if (id === 'paint') {
+                initPaintCanvas();
+            }
+            if (id === 'flower') {
+                renderFlower();
+            }
+            if (id === 'ticker') {
+                fetchMarketRates();
+            }
+            renderTaskbar();
+        }
+
+        function closeWindow(id) {
+            const win = document.getElementById(`win-${id}`);
+            if (!win) return;
+            win.classList.remove('open');
+            if (id === 'mediaplayer') {
+                const v = win.querySelector('video');
+                if (v) v.pause();
+            }
+            openWindows.delete(id);
+            renderTaskbar();
+        }
+
+        function renderMediaPlayer() {
+            const screen = document.getElementById('mp-screen');
+            const titleEl = document.getElementById('mp-title');
+            const counterEl = document.getElementById('mp-counter');
+            const statusEl = document.getElementById('mp-status');
+            if (!screen || !VIDEO_PLAYLIST.length) return;
+
+            const v = VIDEO_PLAYLIST[currentVideoIdx];
+            titleEl.textContent = v.title;
+            counterEl.textContent = `${currentVideoIdx + 1} / ${VIDEO_PLAYLIST.length}`;
+            statusEl.textContent = `Source: ${v.src}`;
+            screen.innerHTML = `<video controls autoplay playsinline src="${v.src}" onended="nextVideo()" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=&quot;padding:16px; text-align:center;&quot;><strong>${v.title}</strong><br><br>[Video file: ${v.src}]<br>Add this MP4 to your videos/ folder.</div>';"></video>`;
+        }
+
+        function nextVideo() {
+            if (!VIDEO_PLAYLIST.length) return;
+            currentVideoIdx = (currentVideoIdx + 1) % VIDEO_PLAYLIST.length;
+            renderMediaPlayer();
+        }
+
+        function prevVideo() {
+            if (!VIDEO_PLAYLIST.length) return;
+            currentVideoIdx = (currentVideoIdx - 1 + VIDEO_PLAYLIST.length) % VIDEO_PLAYLIST.length;
+            renderMediaPlayer();
+        }
+
+        function shuffleVideo() {
+            if (VIDEO_PLAYLIST.length <= 1) {
+                renderMediaPlayer();
+                return;
+            }
+            let nextIdx = currentVideoIdx;
+            while (nextIdx === currentVideoIdx) {
+                nextIdx = Math.floor(Math.random() * VIDEO_PLAYLIST.length);
+            }
+            currentVideoIdx = nextIdx;
+            renderMediaPlayer();
+        }
+
+        function openCurrentVideoProject() {
+            if (!VIDEO_PLAYLIST.length) return;
+            openWindow(VIDEO_PLAYLIST[currentVideoIdx].projectId);
+        }
+
+        // MS Paint Logic
+        let paintInitialized = false;
+        let paintColor = '#000000';
+        let paintDrawing = false;
+        let paintCtx = null;
+
+        function initPaintCanvas() {
+            const canvas = document.getElementById('paint-canvas');
+            if (!canvas) return;
+            if (!paintInitialized) {
+                const rect = canvas.getBoundingClientRect();
+                canvas.width = Math.max(300, Math.floor(rect.width));
+                canvas.height = Math.max(220, Math.floor(rect.height));
+                paintCtx = canvas.getContext('2d');
+                paintCtx.fillStyle = '#ffffff';
+                paintCtx.fillRect(0, 0, canvas.width, canvas.height);
+                paintCtx.lineCap = 'round';
+                paintCtx.lineJoin = 'round';
+
+                const getPos = (e) => {
+                    const r = canvas.getBoundingClientRect();
+                    const pt = e.touches ? e.touches[0] : e;
+                    return {
+                        x: (pt.clientX - r.left) * (canvas.width / r.width),
+                        y: (pt.clientY - r.top) * (canvas.height / r.height)
+                    };
+                };
+
+                const startDraw = (e) => {
+                    paintDrawing = true;
+                    const pos = getPos(e);
+                    paintCtx.beginPath();
+                    paintCtx.moveTo(pos.x, pos.y);
+                    e.preventDefault();
+                };
+
+                const draw = (e) => {
+                    if (!paintDrawing) return;
+                    const pos = getPos(e);
+                    const sizeEl = document.getElementById('paint-size');
+                    paintCtx.strokeStyle = paintColor;
+                    paintCtx.lineWidth = sizeEl ? Number(sizeEl.value) : 4;
+                    paintCtx.lineTo(pos.x, pos.y);
+                    paintCtx.stroke();
+                    e.preventDefault();
+                };
+
+                const stopDraw = () => {
+                    paintDrawing = false;
+                    paintCtx.closePath();
+                };
+
+                canvas.addEventListener('mousedown', startDraw);
+                canvas.addEventListener('mousemove', draw);
+                window.addEventListener('mouseup', stopDraw);
+
+                canvas.addEventListener('touchstart', startDraw, { passive: false });
+                canvas.addEventListener('touchmove', draw, { passive: false });
+                window.addEventListener('touchend', stopDraw);
+
+                paintInitialized = true;
+            }
+        }
+
+        function setPaintColor(color, el) {
+            paintColor = color;
+            document.querySelectorAll('.paint-swatch').forEach(s => s.classList.remove('active'));
+            if (el) el.classList.add('active');
+        }
+
+        function clearPaintCanvas() {
+            const canvas = document.getElementById('paint-canvas');
+            if (!canvas || !paintCtx) return;
+            paintCtx.fillStyle = '#ffffff';
+            paintCtx.fillRect(0, 0, canvas.width, canvas.height);
+            const st = document.getElementById('paint-status');
+            if (st) st.textContent = 'Canvas cleared.';
+        }
+
+        function downloadPaint() {
+            const canvas = document.getElementById('paint-canvas');
+            if (!canvas) return;
+            const link = document.createElement('a');
+            link.download = 'drawing-for-elcin.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            const st = document.getElementById('paint-status');
+            if (st) st.textContent = 'Saved as drawing-for-elcin.png!';
+        }
+
+        function sendPaintEmail() {
+            downloadPaint();
+            const st = document.getElementById('paint-status');
+            if (st) st.textContent = 'Drawing downloaded! Attach it to the email opening now.';
+            const subject = encodeURIComponent('MS Paint drawing from your website!');
+            const body = encodeURIComponent('Hi Elçin,\n\nI drew this in your website’s Paint app! (Please attach the downloaded drawing-for-elcin.png file.)\n');
+            window.location.href = `mailto:arpacayelcin@gmail.com?subject=${subject}&body=${body}`;
+        }
+
+        // Fortune Teller Oracle Logic
+        const ORACLE_ANSWERS = [
+            "The algorithm already knows, but it won’t tell you for free.",
+            "YES — clear your cache and proceed with confidence.",
+            "Outlook hazy. Try turning your heart off and back on again.",
+            "A pop-up from your past will appear when you least expect it.",
+            "404: Certainty not found. Trust your own intuition instead.",
+            "The stars say yes, the cookies say maybe.",
+            "Don’t DM them. If it’s real, they’ll hit send.",
+            "A new tab is about to open in your life.",
+            "System warning: you are overthinking this loop.",
+            "Definitely. Save your progress before the next update.",
+            "My circuits sense drama — grab popcorn, stay unbothered.",
+            "The oracle sees neon, late-night renders, and good news."
+        ];
+
+        function consultOracle() {
+            const inputEl = document.getElementById('oracle-input');
+            const outputEl = document.getElementById('oracle-output');
+            if (!outputEl) return;
+            const q = inputEl ? inputEl.value.trim() : '';
+            const answer = ORACLE_ANSWERS[Math.floor(Math.random() * ORACLE_ANSWERS.length)];
+            outputEl.innerHTML = q
+                ? `<span style="color:#00ff00;">&gt; Q: ${escapeHtml(q)}</span><br>&gt; <strong>Oracle:</strong> ${answer}`
+                : `&gt; <strong>Oracle:</strong> ${answer}`;
+            if (inputEl) inputEl.value = '';
+        }
+
+        // Guestbook Logic
+        function getGuestbookEntries() {
+            try {
+                return JSON.parse(localStorage.getItem('elcin_guestbook_entries') || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function renderGuestbookEntries() {
+            const container = document.getElementById('gb-entries');
+            if (!container) return;
+            const entries = getGuestbookEntries();
+            if (!entries.length) {
+                container.innerHTML = `<div class="gb-entry" style="color:#555;">No signatures yet. Be the first to sign!</div>`;
+                return;
+            }
+            container.innerHTML = entries.map(entry => `
+                <div class="gb-entry">
+                    <div class="gb-entry-header">
+                        <span>${escapeHtml(entry.name)}</span>
+                        <span>${escapeHtml(entry.date)}</span>
+                    </div>
+                    <div>${escapeHtml(entry.message)}</div>
+                </div>
+            `).join('');
+        }
+
+        function submitGuestbook(e) {
+            e.preventDefault();
+            const nameEl = document.getElementById('gb-name');
+            const emailEl = document.getElementById('gb-email');
+            const msgEl = document.getElementById('gb-msg');
+            const statusEl = document.getElementById('gb-status');
+
+            const name = nameEl.value.trim();
+            const email = emailEl.value.trim();
+            const message = msgEl.value.trim();
+            if (!name || !message) return;
+
+            const entries = getGuestbookEntries();
+            entries.unshift({
+                name,
+                email,
+                message,
+                date: new Date().toLocaleDateString()
+            });
+            try {
+                localStorage.setItem('elcin_guestbook_entries', JSON.stringify(entries.slice(0, 30)));
+            } catch (err) {}
+
+            renderGuestbookEntries();
+            statusEl.textContent = 'Signed! Opening your email client to send this note to arpacayelcin@gmail.com...';
+
+            const subject = encodeURIComponent(`Guestbook note from ${name}`);
+            const body = encodeURIComponent(`From: ${name}${email ? ` (${email})` : ''}\n\n${message}`);
+            window.location.href = `mailto:arpacayelcin@gmail.com?subject=${subject}&body=${body}`;
+
+            nameEl.value = '';
+            emailEl.value = '';
+            msgEl.value = '';
+        }
+
+        function copyArtistEmail(btn) {
+            const temp = document.createElement('input');
+            temp.value = 'arpacayelcin@gmail.com';
+            document.body.appendChild(temp);
+            temp.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(temp);
+            const original = btn.textContent;
+            btn.textContent = '✓ Copied!';
+            setTimeout(() => { btn.textContent = original; }, 1500);
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
+
+        // Grow Your Flower 98 Logic (Pixel-Art Win98 Sprites)
+        const FLOWER_STAGES = [
+            {
+                min: 0,
+                name: 'Stage 1: Little Seed',
+                svg: `<rect x="5" y="12" width="6" height="3" fill="#804000"/><rect x="6" y="11" width="4" height="1" fill="#c08040"/><rect x="7" y="10" width="2" height="1" fill="#ffff00"/>`
+            },
+            {
+                min: 20,
+                name: 'Stage 2: Tiny Sprout',
+                svg: `<rect x="7" y="9" width="2" height="6" fill="#008000"/><rect x="4" y="8" width="3" height="2" fill="#00ff00"/><rect x="9" y="7" width="3" height="2" fill="#00ff00"/><rect x="5" y="14" width="6" height="1" fill="#402000"/>`
+            },
+            {
+                min: 45,
+                name: 'Stage 3: Growing Bud',
+                svg: `<rect x="7" y="7" width="2" height="8" fill="#008000"/><rect x="4" y="10" width="3" height="2" fill="#00ff00"/><rect x="9" y="9" width="3" height="2" fill="#00ff00"/><rect x="6" y="4" width="4" height="4" fill="#ff0080"/><rect x="7" y="3" width="2" height="1" fill="#ff80c0"/>`
+            },
+            {
+                min: 70,
+                name: 'Stage 4: Full Bloom',
+                svg: `<rect x="7" y="8" width="2" height="7" fill="#008000"/><rect x="4" y="11" width="3" height="2" fill="#00ff00"/><rect x="9" y="10" width="3" height="2" fill="#00ff00"/><rect x="6" y="2" width="4" height="2" fill="#ff00ff"/><rect x="6" y="7" width="4" height="2" fill="#ff00ff"/><rect x="4" y="4" width="2" height="3" fill="#ff00ff"/><rect x="10" y="4" width="2" height="3" fill="#ff00ff"/><rect x="6" y="4" width="4" height="3" fill="#ffff00"/>`
+            },
+            {
+                min: 100,
+                name: 'Stage 5: Magic Blossom!',
+                svg: `<rect x="7" y="8" width="2" height="7" fill="#008000"/><rect x="3" y="11" width="4" height="2" fill="#00ff00"/><rect x="9" y="10" width="4" height="2" fill="#00ff00"/><rect x="6" y="2" width="4" height="2" fill="#ff0080"/><rect x="6" y="7" width="4" height="2" fill="#ff0080"/><rect x="3" y="4" width="3" height="3" fill="#ff00ff"/><rect x="10" y="4" width="3" height="3" fill="#ff00ff"/><rect x="6" y="4" width="4" height="3" fill="#ffff00"/><rect x="2" y="2" width="1" height="1" fill="#ffffff"/><rect x="13" y="2" width="1" height="1" fill="#ffffff"/><rect x="1" y="6" width="1" height="1" fill="#ffff00"/><rect x="14" y="6" width="1" height="1" fill="#ffff00"/>`
+            }
+        ];
+
+        function loadFlowerState() {
+            const today = new Date().toISOString().slice(0, 10);
+            let state = { growth: 0, water: 50, streak: 1, lastVisit: today };
+            try {
+                const saved = JSON.parse(localStorage.getItem('elcin_flower_state') || 'null');
+                if (saved) state = saved;
+            } catch (e) {}
+
+            if (state.lastVisit !== today) {
+                state.streak = (state.streak || 1) + 1;
+                state.water = Math.max(10, (state.water || 50) - 20);
+                state.lastVisit = today;
+                saveFlowerState(state);
+            }
+            return state;
+        }
+
+        function saveFlowerState(state) {
+            try {
+                localStorage.setItem('elcin_flower_state', JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        function renderFlower() {
+            const state = loadFlowerState();
+            const spriteEl = document.getElementById('flower-sprite');
+            const nameEl = document.getElementById('flower-stage-name');
+            const waterTxt = document.getElementById('flower-water-txt');
+            const waterBar = document.getElementById('flower-water-bar');
+            const growthTxt = document.getElementById('flower-growth-txt');
+            const growthBar = document.getElementById('flower-growth-bar');
+            const streakEl = document.getElementById('flower-streak');
+            if (!spriteEl) return;
+
+            let stage = FLOWER_STAGES[0];
+            FLOWER_STAGES.forEach(s => { if (state.growth >= s.min) stage = s; });
+
+            spriteEl.innerHTML = stage.svg;
+            nameEl.textContent = stage.name;
+            waterTxt.textContent = `${state.water}%`;
+            waterBar.style.width = `${state.water}%`;
+            growthTxt.textContent = `${state.growth}%`;
+            growthBar.style.width = `${state.growth}%`;
+            if (streakEl) streakEl.textContent = `Day ${state.streak}`;
+        }
+
+        function careFlower(type) {
+            const state = loadFlowerState();
+            const msgEl = document.getElementById('flower-msg');
+            const spriteEl = document.getElementById('flower-sprite');
+
+            if (type === 'water') {
+                state.water = Math.min(100, state.water + 20);
+                state.growth = Math.min(100, state.growth + 8);
+                if (msgEl) msgEl.textContent = 'Watered! Feeling refreshed.';
+            } else if (type === 'sun') {
+                state.growth = Math.min(100, state.growth + 10);
+                state.water = Math.max(5, state.water - 5);
+                if (msgEl) msgEl.textContent = 'Soaking up the pixels & sunshine!';
+            } else if (type === 'love') {
+                state.growth = Math.min(100, state.growth + 5);
+                if (msgEl) msgEl.textContent = 'It loves your sweet words!';
+            }
+
+            saveFlowerState(state);
+            renderFlower();
+            if (spriteEl) {
+                spriteEl.classList.add('bounce');
+                setTimeout(() => spriteEl.classList.remove('bounce'), 200);
+            }
+        }
+
+        function resetFlower() {
+            const today = new Date().toISOString().slice(0, 10);
+            saveFlowerState({ growth: 0, water: 50, streak: 1, lastVisit: today });
+            renderFlower();
+            const msgEl = document.getElementById('flower-msg');
+            if (msgEl) msgEl.textContent = 'Planted a brand new seed!';
+        }
+
+        // Market Ticker 98 Logic (Live BTC, ETH, EUR, USD, TRY, JPY)
+        let MARKET_RATES_USD = {
+            USD: 1,
+            EUR: 0.92,
+            TRY: 38.50,
+            JPY: 152.00,
+            BTC: 1 / 96000,
+            ETH: 1 / 3200
+        };
+        let tickerLoaded = false;
+
+        async function fetchMarketRates() {
+            const board = document.getElementById('ticker-board');
+            const status = document.getElementById('ticker-status');
+            if (status) status.textContent = 'Fetching live rates...';
+
+            try {
+                const [fxRes, cryptoRes] = await Promise.all([
+                    fetch('https://open.er-api.com/v6/latest/USD'),
+                    fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd')
+                ]);
+                if (fxRes.ok) {
+                    const fx = await fxRes.json();
+                    if (fx && fx.rates) {
+                        if (fx.rates.EUR) MARKET_RATES_USD.EUR = fx.rates.EUR;
+                        if (fx.rates.TRY) MARKET_RATES_USD.TRY = fx.rates.TRY;
+                        if (fx.rates.JPY) MARKET_RATES_USD.JPY = fx.rates.JPY;
+                    }
+                }
+                if (cryptoRes.ok) {
+                    const crypto = await cryptoRes.json();
+                    if (crypto.bitcoin && crypto.bitcoin.usd) MARKET_RATES_USD.BTC = 1 / crypto.bitcoin.usd;
+                    if (crypto.ethereum && crypto.ethereum.usd) MARKET_RATES_USD.ETH = 1 / crypto.ethereum.usd;
+                }
+                tickerLoaded = true;
+                if (status) status.textContent = 'Updated: ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            } catch (err) {
+                if (status) status.textContent = tickerLoaded ? 'Using cached rates' : 'Offline — showing fallback rates';
+            }
+
+            renderTickerBoard();
+            convertCurrency();
+        }
+
+        function renderTickerBoard() {
+            const board = document.getElementById('ticker-board');
+            if (!board) return;
+            const btcUsd = 1 / MARKET_RATES_USD.BTC;
+            const ethUsd = 1 / MARKET_RATES_USD.ETH;
+            const eurUsd = 1 / MARKET_RATES_USD.EUR;
+            const tryUsd = MARKET_RATES_USD.TRY;
+            const jpyUsd = MARKET_RATES_USD.JPY;
+            const fmt = (n, d = 2) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+            board.innerHTML = `
+                <div class="ticker-row"><span class="ticker-label">BTC / USD</span><span>$${fmt(btcUsd, 0)}</span></div>
+                <div class="ticker-row"><span class="ticker-label">ETH / USD</span><span>$${fmt(ethUsd, 0)}</span></div>
+                <div class="ticker-row"><span class="ticker-label">EUR / USD</span><span>$${fmt(eurUsd, 4)}</span></div>
+                <div class="ticker-row"><span class="ticker-label">USD / TRY</span><span>₺${fmt(tryUsd, 2)}</span></div>
+                <div class="ticker-row"><span class="ticker-label">EUR / TRY</span><span>₺${fmt(tryUsd * eurUsd, 2)}</span></div>
+                <div class="ticker-row"><span class="ticker-label">USD / JPY</span><span>¥${fmt(jpyUsd, 2)}</span></div>
+            `;
+        }
+
+        function convertCurrency() {
+            const amountEl = document.getElementById('conv-amount');
+            const fromEl = document.getElementById('conv-from');
+            const toEl = document.getElementById('conv-to');
+            const resEl = document.getElementById('conv-result');
+            if (!amountEl || !fromEl || !toEl || !resEl) return;
+
+            const amount = parseFloat(amountEl.value) || 0;
+            const from = fromEl.value;
+            const to = toEl.value;
+
+            const amountInUsd = amount / MARKET_RATES_USD[from];
+            const converted = amountInUsd * MARKET_RATES_USD[to];
+            const decimals = (to === 'BTC' || to === 'ETH') ? 6 : 2;
+            resEl.textContent = `= ${converted.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })} ${to}`;
+        }
+
+        function focusWindow(id) {
+            const win = document.getElementById(`win-${id}`);
+            if (!win) return;
+            zIndexCounter++;
+            win.style.zIndex = zIndexCounter;
+        }
+
+        function renderTaskbar() {
+            taskbarTasks.innerHTML = '';
+            openWindows.forEach(id => {
+                const item = ITEMS.find(i => i.id === id);
+                if (!item) return;
+                const btn = document.createElement('div');
+                btn.className = 'taskbar-item active';
+                btn.innerHTML = `<img src="${item.icon}" style="width:14px;height:14px;image-rendering:pixelated;" alt=""><span>${item.label}</span>`;
+                btn.onclick = () => focusWindow(id);
+                taskbarTasks.appendChild(btn);
+            });
+        }
+
+        function toggleStartMenu() {
+            document.getElementById('start-menu').classList.toggle('open');
+        }
+
+        // Click desktop to deselect / close start menu
+        desktopEl.addEventListener('click', () => {
+            document.querySelectorAll('.desktop-icon').forEach(el => el.classList.remove('selected'));
+            document.getElementById('start-menu').classList.remove('open');
+        });
+
+        // Draggable windows (mouse & touch)
+        function makeDraggable(win, handle) {
+            let isDragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+            const startDrag = (e) => {
+                if (e.target.tagName === 'BUTTON') return;
+                isDragging = true;
+                const rect = win.getBoundingClientRect();
+                win.style.transform = 'none';
+                origLeft = rect.left;
+                origTop = rect.top;
+                win.style.left = origLeft + 'px';
+                win.style.top = origTop + 'px';
+                const point = e.touches ? e.touches[0] : e;
+                startX = point.clientX;
+                startY = point.clientY;
+            };
+
+            const onDrag = (e) => {
+                if (!isDragging) return;
+                const point = e.touches ? e.touches[0] : e;
+                win.style.left = (origLeft + point.clientX - startX) + 'px';
+                win.style.top = Math.max(0, origTop + point.clientY - startY) + 'px';
+            };
+
+            const endDrag = () => { isDragging = false; };
+
+            handle.addEventListener('mousedown', startDrag);
+            document.addEventListener('mousemove', onDrag);
+            document.addEventListener('mouseup', endDrag);
+
+            handle.addEventListener('touchstart', startDrag, { passive: true });
+            document.addEventListener('touchmove', onDrag, { passive: true });
+            document.addEventListener('touchend', endDrag);
+        }
+
+        // Live Clock
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clock').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        initDesktop();
+    </script>
+</body>
+</html>
